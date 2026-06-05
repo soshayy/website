@@ -3,82 +3,1122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Damilola Adegboye | Portfolio</title>
+<title>Damilola Adegboye | HSE Officer & Digital Solutions Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial,sans-serif;margin:0;line-height:1.6;color:#222}
-header{background:#111;color:white;padding:60px 20px;text-align:center}
-section{max-width:1000px;margin:auto;padding:40px 20px}
-h2{border-bottom:2px solid #ddd;padding-bottom:8px}
-.card{background:#f5f5f5;padding:18px;border-radius:10px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-footer{background:#111;color:white;text-align:center;padding:20px}
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f0e8;
+    --rust: #c94a2a;
+    --gold: #d4a843;
+    --teal: #1a6b6b;
+    --pale: #e8e2d6;
+    --muted: #8a8070;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245, 240, 232, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13,17,23,0.08);
+    animation: slideDown 0.8s ease both;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--rust);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--rust);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,74,42,0.2) 0%, transparent 70%);
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  .hero-name span { color: var(--rust); }
+
+  .hero-title {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 360px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: #a83922;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201,74,42,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover {
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    background: var(--teal);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -150px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, transparent 60%);
+    animation: pulseGlow 5s ease-in-out infinite reverse;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s ease both;
+  }
+
+  .stat-item {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 1.2rem;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.3rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 0;
+    background: var(--white);
+    position: relative;
+  }
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #3a3530;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .highlight-card {
+    padding: 1.8rem;
+    background: var(--pale);
+    border-left: 3px solid var(--rust);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .highlight-card:hover {
+    transform: translateX(6px);
+    box-shadow: -6px 0 20px rgba(201,74,42,0.1);
+  }
+
+  .highlight-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .highlight-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+  }
+
+  .highlight-desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    padding: 8rem 0;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #skills::before {
+    content: 'SKILLS';
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 15rem;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  #skills .section-title { color: var(--white); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .skill-category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-category::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .skill-category:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-4px);
+  }
+
+  .skill-category:hover::before { transform: scaleX(1); }
+
+  .skill-cat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .skill-cat-title {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .skill-list li:hover { color: rgba(255,255,255,0.95); }
+  .skill-list li::before { content: '→'; color: var(--rust); font-size: 0.7rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 8rem 0;
+    background: var(--paper);
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rust), var(--teal));
+  }
+
+  .timeline-item {
+    padding-left: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -6px; top: 0.4rem;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--rust);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 3px var(--rust);
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    transform: scale(1.4);
+  }
+
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-desc li {
+    font-size: 0.9rem;
+    color: #5a5248;
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-desc li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+    font-size: 0.7rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    padding: 8rem 0;
+    background: var(--white);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--pale);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rust), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(201,74,42,0.1);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+  }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-tag {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    background: rgba(26,107,107,0.08);
+    color: var(--teal);
+    border: 1px solid rgba(26,107,107,0.2);
+    font-weight: 600;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 8rem 0;
+    background: var(--teal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'LET\'S CONNECT';
+    position: absolute;
+    left: -3rem; bottom: -2rem;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 10rem;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  #contact .section-label { color: var(--gold); }
+  #contact .section-title { color: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contact-intro {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .contact-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-detail-value {
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--rust);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { padding: 4rem 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .section-container { padding: 0 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+  }
 </style>
 </head>
 <body>
-<header>
-<h1>Adegboye Blessme Damilola</h1>
-<p>HSE Officer • Building Technology Graduate • Software Developer</p>
-<p>Lagos, Nigeria | adegboyedamilola6@gmail.com</p>
-</header>
 
-<section>
-<h2>About Me</h2>
-<p>Resourceful Building Technology Education graduate and HSE professional with experience in industrial safety operations, hazard identification, regulatory compliance, web development, automation, and digital solutions.</p>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">D. ADEGBOYE</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">HSE Officer · Developer · Builder</p>
+    <h1 class="hero-name">
+      ADEGBOYE<br>
+      <span>BLESSME</span><br>
+      DAMILOLA
+    </h1>
+    <p class="hero-title">
+      Where industrial safety meets digital innovation — delivering safe operations, scalable technology, and real-world results from Lagos to the world.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years in Tech & Sales</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Apps Deployed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">HSE</div>
+        <div class="stat-label">LADOL Certified</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3×</div>
+        <div class="stat-label">Skill Domains</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
 </section>
 
-<section>
-<h2>Core Skills</h2>
-<div class="grid">
-<div class="card">HSE Compliance & Risk Assessment</div>
-<div class="card">Construction & Building Technology</div>
-<div class="card">Web Development</div>
-<div class="card">Python Automation</div>
-<div class="card">AI Productivity Tools</div>
-<div class="card">Technical Support & Troubleshooting</div>
-</div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-container">
+    <p class="section-label reveal">01 — Who I Am</p>
+    <h2 class="section-title reveal">BUILT FOR<br>COMPLEX WORLDS</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a Building Technology Education graduate and HSE professional currently serving as an HSE Officer at the Lagos Deep Offshore Logistics Base (LADOL), where I protect lives through rigorous hazard identification, risk assessment, and safety training.</p>
+        <p>Beyond safety, I'm a self-taught full-stack developer who has built real tools for real organizations — from solar energy calculators to tool inventory management systems — combining engineering insight with modern development practices.</p>
+        <p>I thrive at the intersection of technical compliance, digital innovation, and operational excellence — a rare combination that drives value in modern industrial and technology environments.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">🛡️</div>
+          <div class="highlight-title">Safety First</div>
+          <div class="highlight-desc">Daily site inspections, hazard assessments, and safety inductions at one of Nigeria's largest deep offshore logistics bases.</div>
+        </div>
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">💻</div>
+          <div class="highlight-title">Digital Builder</div>
+          <div class="highlight-desc">Designed and deployed production apps using JavaScript, Node.js, Python, and GitHub — including tools used by US-based energy firms.</div>
+        </div>
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">🎓</div>
+          <div class="highlight-title">Educated Foundation</div>
+          <div class="highlight-desc">B.Sc.Ed in Building Technology Education, University of Ilorin, 2024 — bringing structured engineering knowledge to every project.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Experience</h2>
-<div class="card">
-<h3>HSE Officer – Amborg Global Resources Ltd (LADOL)</h3>
-<p>May 2025 – Present</p>
-<ul>
-<li>Conduct site safety inspections and risk assessments.</li>
-<li>Deliver safety inductions and toolbox talks.</li>
-<li>Maintain HSE records and compliance reports.</li>
-</ul>
-</div>
-
-<div class="card">
-<h3>Technology & Digital Solutions Developer</h3>
-<p>2023 – Present</p>
-<ul>
-<li>Build responsive websites and automation tools.</li>
-<li>Manage deployments and GitHub repositories.</li>
-<li>Create digital solutions for operational efficiency.</li>
-</ul>
-</div>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-container">
+    <p class="section-label reveal">02 — What I Bring</p>
+    <h2 class="section-title reveal">CORE<br>COMPETENCIES</h2>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🦺</div>
+        <div class="skill-cat-title">Health, Safety & Environment</div>
+        <ul class="skill-list">
+          <li>HSE Compliance & Regulatory Awareness</li>
+          <li>Hazard Identification & Risk Assessment</li>
+          <li>Site Safety Inspections</li>
+          <li>Toolbox Talks & Induction Training</li>
+          <li>Incident Reporting & Investigation</li>
+        </ul>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">🏗️</div>
+        <div class="skill-cat-title">Construction & Technical</div>
+        <ul class="skill-list">
+          <li>Building Technology Principles</li>
+          <li>Construction Materials & Structures</li>
+          <li>Sustainable Building Practices</li>
+          <li>Renewable Energy Awareness</li>
+          <li>Site Operations Management</li>
+        </ul>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">💡</div>
+        <div class="skill-cat-title">Digital & Technology</div>
+        <ul class="skill-list">
+          <li>Fullstack App Development</li>
+          <li>Web Development & Management</li>
+          <li>Python Automation</li>
+          <li>GitHub Version Control</li>
+          <li>AI Productivity Tools</li>
+        </ul>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon">📊</div>
+        <div class="skill-cat-title">Business & Operations</div>
+        <ul class="skill-list">
+          <li>Procurement & Technical Sales</li>
+          <li>Negotiation & Pricing Strategy</li>
+          <li>Customer Relationship Management</li>
+          <li>Operations Coordination</li>
+          <li>Record Keeping & Reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Projects</h2>
-<div class="card"><strong>SolarTrack App</strong> – Tool inventory management system.</div>
-<div class="card"><strong>Solar Energy Calculator</strong> – Solar sizing and energy estimation application.</div>
-<div class="card"><strong>BMS TECH Marketplace</strong> – Digital technology marketplace platform.</div>
-<div class="card"><strong>Professional Portfolio Website</strong></div>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-container">
+    <p class="section-label reveal">03 — My Journey</p>
+    <h2 class="section-title reveal">WORK<br>EXPERIENCE</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">May 2025 — Present</div>
+        <div class="timeline-role">HSE Officer</div>
+        <div class="timeline-company">Amborg Global Resources Limited · Client: LADOL, Lagos</div>
+        <ul class="timeline-desc">
+          <li>Conduct daily site safety inspections ensuring compliance with HSE standards at the Lagos Deep Offshore Logistics Base.</li>
+          <li>Identify workplace hazards and carry out risk assessments to reduce operational risks across site departments.</li>
+          <li>Deliver toolbox talks, safety briefings, and induction training for workers and contractors.</li>
+          <li>Maintain HSE documentation, safety records, and compliance reports for regulatory purposes.</li>
+          <li>Collaborate closely with engineers and supervisors to build a stronger safety culture on site.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2023 — Present</div>
+        <div class="timeline-role">Technology & Digital Solutions Developer</div>
+        <div class="timeline-company">Freelance / Independent Projects · Nigeria</div>
+        <ul class="timeline-desc">
+          <li>Design and build responsive websites for individuals, businesses, and organizations.</li>
+          <li>Developed the SolarTrack App — a real-time tool inventory management system — for Chybonsolar Energy Limited (USA).</li>
+          <li>Built a Solar Energy Calculator application to support technical planning and system sizing for solar engineers.</li>
+          <li>Manage the BMS TECH digital marketplace platform for mobile phones and laptops.</li>
+          <li>Leverage AI productivity tools and Python automation to streamline digital workflows.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2019 — Present</div>
+        <div class="timeline-role">Procurement & Technical Sales Specialist</div>
+        <div class="timeline-company">Self-Employed · Nigeria</div>
+        <ul class="timeline-desc">
+          <li>Manage procurement and sales of technology devices, real estate opportunities, and related services.</li>
+          <li>Negotiate pricing and service agreements with suppliers and clients to achieve optimal outcomes.</li>
+          <li>Maintain long-term customer relationships through consistent communication and reliable delivery.</li>
+          <li>Provide technical guidance to clients on product usage, configuration, and available service options.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Education</h2>
-<div class="card">
-B.Sc.Ed – Building Technology Education<br>
-University of Ilorin (2024)
-</div>
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-container">
+    <p class="section-label reveal">04 — What I've Built</p>
+    <h2 class="section-title reveal">SELECTED<br>PROJECTS</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-number">01</div>
+        <div class="project-tag">Inventory Systems</div>
+        <div class="project-title">SolarTrack App</div>
+        <p class="project-desc">A real-time tool inventory management system for Chybonsolar Energy Limited (USA), enabling tool issuing, return tracking, and technician assignment with centralized database integration.</p>
+        <div class="project-tech">
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Electron</span>
+          <span class="tech-tag">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">02</div>
+        <div class="project-tag">Engineering Tools</div>
+        <div class="project-title">Solar Energy Calculator</div>
+        <p class="project-desc">Internal engineering application for Chybonsolar Energy (USA) that estimates solar energy output, load requirements, and system sizing — replacing manual computation with automated accuracy.</p>
+        <div class="project-tech">
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">HTML</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">03</div>
+        <div class="project-tag">E-Commerce</div>
+        <div class="project-title">BMS TECH Marketplace</div>
+        <p class="project-desc">A digital technology marketplace platform focused on the sale of mobile phones and laptops — fully managed from development through operations and customer relations.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Web Dev</span>
+          <span class="tech-tag">GitHub</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">04</div>
+        <div class="project-tag">Academic Research</div>
+        <div class="project-title">Skill Improvement Study</div>
+        <p class="project-desc">Research paper examining skill improvement needs among Building Technology Education students at Ilorin universities — contributing to curriculum development insights.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Research</span>
+          <span class="tech-tag">Education</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">05</div>
+        <div class="project-tag">Renewable Energy</div>
+        <div class="project-title">Solar Panel System Design</div>
+        <p class="project-desc">Academic project focused on designing a complete solar panel system — applying engineering principles to sustainable energy planning and installation methodology.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Engineering</span>
+          <span class="tech-tag">Renewable Energy</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">06</div>
+        <div class="project-tag">Personal Brand</div>
+        <div class="project-title">Professional Portfolio</div>
+        <p class="project-desc">A fully responsive, deployed personal portfolio website showcasing skills, completed projects, and professional services — version controlled and deployed via GitHub.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Web Dev</span>
+          <span class="tech-tag">GitHub</span>
+          <span class="tech-tag">Deployment</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-container">
+    <p class="section-label reveal">05 — Reach Out</p>
+    <h2 class="section-title reveal">LET'S WORK<br>TOGETHER</h2>
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        <p>Whether you need a safety professional for your offshore or construction site, a developer to build your next digital tool, or a sharp technical sales partner — I bring multi-domain expertise and a relentless drive to deliver results.</p>
+        <br>
+        <p>Open to new opportunities, collaborations, and conversations. Let's build something great.</p>
+        <br>
+        <a href="mailto:adegboyedamilola6@gmail.com" class="btn btn-primary" style="display:inline-flex; margin-top:1rem;">Send a Message ↗</a>
+      </div>
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">adegboyedamilola6@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-detail-label">Phone / WhatsApp</div>
+            <div class="contact-detail-value">+234 815 558 6606</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Lagos, Nigeria</div>
+          </div>
+        </div>
+        <div class="contact-item" style="border-bottom: none;">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-detail-label">Available For</div>
+            <div class="contact-detail-value">HSE Roles · Web/App Dev · Freelance Projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-<p>© Adegboye Blessme Damilola Portfolio</p>
+  <div class="footer-logo">DAMILOLA ADEGBOYE</div>
+  <div class="footer-copy">© 2026 · Lagos, Nigeria · Built with Purpose</div>
 </footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0) * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 200) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--rust)' : '';
+    });
+  });
+</script>
 </body>
 </html>
